@@ -5,6 +5,9 @@ WORKDIR /app
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
+ENV PORT=8000
+
+EXPOSE 8000
 
 # Install application dependencies
 COPY requirements-serve.txt .
@@ -22,5 +25,4 @@ COPY src/ ./src/
 # Production model files are supplied by GitHub Actions
 COPY models/ ./models/
 
-# Render provides PORT at runtime
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
